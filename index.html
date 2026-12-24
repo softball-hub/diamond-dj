@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
 <title>Diamond DJ</title>
 <style>
 :root{--f:#0d3b2a;--c:#fff;--b:#15523c;--y:#e4f222;--r:#c8281e}
@@ -25,11 +25,24 @@ label{display:block;margin:14px 0 4px}input[type=text]{width:100%}
 .foot{position:sticky;bottom:-1em;background:var(--f);margin:12px -1em -1em;padding:10px 1em;border-top:2px solid var(--c);flex-wrap:nowrap;gap:6px}
 .foot button{flex:1;padding:14px 2px}
 #vstart{width:100px;margin-left:6px}
+body{padding-bottom:260px;overscroll-behavior-y:contain}
+[hidden]{display:none!important}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;padding:8px 0}header span{justify-self:end;white-space:nowrap}header>button{justify-self:start}
+header button{padding:10px;border:1px solid #6fbf92}
+h1{margin:0;font-size:28px;text-align:center;font-family:Copperplate,serif}h1 small{font-family:sans-serif;font-size:12px}
+h2{font-size:24px;margin:10px 0}.card{background:#1d6347;border-radius:10px;padding:14px}
+.p button{background:linear-gradient(#1c6145,#0f4530);border:1px solid #2f7a5a}
+.p .go{min-height:62px}.p .go .num{margin-left:auto;text-align:right;font-size:28px}
+.p[data-id] .go .num{margin:0}
+.next .go{background:var(--y)}.ic{min-width:88px}
+#now{background:#07251a}#stop{padding:12px}#tabs{margin:8px 0 0}#tabs button{flex:1}
+#pull{position:fixed;top:env(safe-area-inset-top);left:0;right:0;z-index:5;background:var(--y);color:#000;text-align:center;padding:8px}
 </style></head><body>
-<div class="bar"><select id="team" aria-label="Team"></select><button id="edit">Edit</button></div>
-<div class="bar"><button id="tl">Lineup</button><button id="ts">Sounds</button></div>
-<div class="bar" id="tools"></div>
-<div id="list"></div>
-<div id="now"><div id="title">Tap a batter to play</div><progress id="prog" value="0" max="1"></progress><button id="stop">Stop</button></div>
+<div id="pull" hidden></div>
+<header><button id="left">Edit</button><h1>Diamond DJ<small id="ver"></small></h1><span><button id="plus">+</button> <button id="edit">Edit</button></span></header>
+<div class="s" id="volrow">🔊<input type="range" id="vol" min="0" max="1" step="0.05" aria-label="Volume"></div>
+<div id="head"></div><div class="bar" id="tools"></div><div id="list"></div>
+<div id="now"><div id="title">Tap a batter to play</div><progress id="prog" value="0" max="1"></progress><button id="stop">Stop</button>
+<div class="bar" id="tabs"><button id="tl">Lineup</button><button id="ts">Sound board</button></div></div>
 <dialog id="dlg"></dialog>
 <script src="app.js"></script></body></html>
