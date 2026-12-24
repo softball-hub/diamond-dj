@@ -66,19 +66,19 @@ $('#edit').onclick=()=>{
   if(!editing){if(!S.pin){S.pin=prompt('Create an admin PIN. Share it only with people who may edit.')||'';if(!S.pin)return;save()}
     else if(prompt('Admin PIN')!==S.pin)return}
   editing=!editing;render()};
-const sliders=[['start','Song starts at (seconds into the song)',0,300,.1],['len','Song plays for (seconds)',3,90,.5],['off','Order: left = song first, right = announcement first (seconds apart)',-15,15,.1],['duck','Song volume under the announcement',0,1,.05],['vol','Song volume',0,1.5,.05],['vvol','Announcement volume',0,1.5,.05],['fade','Fade out (seconds)',0,5,.1]];
+const sliders=[['start','Song starts at (seconds into the song)',0,15,.1],['len','Song plays for (seconds)',3,90,.5],['off','Order: left = song first, right = announcement first (seconds apart)',-15,15,.1],['duck','Song volume under the announcement',0,1,.05],['vol','Song volume',0,1.5,.05],['vvol','Announcement volume',0,1.5,.05],['fade','Fade out (seconds)',0,5,.1]];
 function editor(o){
   const p={...o},d=$('#dlg');let rec;
   d.innerHTML=`<label>Name</label><input type="text" id="nm" value="${esc(p.name)}"><label>Number</label><input type="text" id="no" inputmode="numeric" value="${esc(p.num)}">
 <label><input type="checkbox" id="out" ${p.out?'checked':''}> Absent today</label>
 <label>Song MP3 <small id="hs">${p.song?'Saved':'None'}</small></label><input type="file" id="fs">
 <label>Announcement <small id="hi">${p.intro?'Saved':'None'}</small></label><input type="file" id="fi"><div class="bar"><button id="rec">Record</button></div>
-${sliders.map(([k,t,a,z,s])=>`<label>${t}: <b id="v${k}">${p[k]}</b></label><div class="s"><button data-k="${k}" data-d="-1">−</button><input type="range" id="${k}" min="${a}" max="${z}" step="${s}" value="${p[k]}"><button data-k="${k}" data-d="1">+</button></div>`).join('')}
-<div class="bar"><button id="test">Test</button><button id="halt">Stop</button><button id="ok" class="y">Save</button><button id="no2">Cancel</button><button id="del">Delete</button></div>`;
-  const set=k=>{p[k]=+$('#'+k).value;$('#v'+k).textContent=p[k]};
+${sliders.map(([k,t,a,z,s])=>`<label>${t}: ${k==='start'?`<input type="number" id="vstart" inputmode="decimal" min="0" step="0.1" value="${p.start}">`:`<b id="v${k}">${p[k]}</b>`}</label><div class="s"><button data-k="${k}" data-d="-1">−</button><input type="range" id="${k}" min="${a}" max="${k==='start'?Math.max(z,Math.ceil(p.start)):z}" step="${s}" value="${p[k]}"><button data-k="${k}" data-d="1">+</button></div>`).join('')}
+<div class="bar foot"><button id="test">Test</button><button id="halt">Stop</button><button id="ok" class="y">Save</button><button id="no2">Cancel</button><button id="del">Delete</button></div>`;
+  const set=k=>{p[k]=+$('#'+k).value;if(k==='start')$('#vstart').value=p[k];else $('#v'+k).textContent=p[k]};
   sliders.forEach(([k])=>$('#'+k).oninput=()=>set(k));
-  const put=async(f,key,hint)=>{const id=uid();try{await req(store('files','readwrite').put(f,id));const b=await decode(id);p[key]=id;$(hint).textContent='Added';
-    if(key==='song')$('#start').max=Math.floor(b.duration)}catch(x){alert('That file could not be added: '+x.message)}};
+  $('#vstart').oninput=e=>{const v=parseFloat(e.target.value);if(!(v>=0))return;const r=$('#start');r.max=Math.max(15,Math.ceil(v));r.value=v;p.start=v};
+  const put=async(f,key,hint)=>{const id=uid();try{await req(store('files','readwrite').put(f,id));await decode(id);p[key]=id;$(hint).textContent='Added'}catch(x){alert('That file could not be added: '+x.message)}};
   $('#fs').onchange=e=>put(e.target.files[0],'song','#hs');$('#fi').onchange=e=>put(e.target.files[0],'intro','#hi');
   $('#rec').onclick=async()=>{
     if(rec)return rec.stop();
