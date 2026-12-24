@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
+<title>Diamond DJ</title>
+<style>
+:root{--f:#0d3b2a;--c:#fff;--b:#15523c;--y:#e4f222;--r:#c8281e}
+*{box-sizing:border-box;touch-action:manipulation}
+body{margin:0;background:var(--f);color:var(--c);font:18px "Avenir Next Condensed","Arial Narrow",sans-serif;padding:env(safe-area-inset-top) 12px 210px}
+button,select,input{font:inherit;border-radius:8px;border:0;padding:12px}
+button{background:var(--b);color:var(--c);font-weight:700}
+.y{background:var(--y);color:#000}
+.bar{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}.bar>select{flex:1}
+.p{display:flex;gap:6px;margin-bottom:8px}
+.p .go{flex:1;text-align:left;display:flex;align-items:center;gap:14px;min-height:72px;font-size:24px}
+.num{font-size:40px;min-width:56px;color:var(--y)}
+.next .go{background:var(--y);color:#000}.next .num{color:#000}
+.out{opacity:.45}small{display:block;font-size:15px;font-weight:400}
+#now{position:fixed;left:0;right:0;bottom:0;background:#000;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
+#stop{background:var(--r);width:100%;font-size:30px;padding:18px}
+progress{width:100%;accent-color:var(--y)}
+dialog{background:var(--f);color:var(--c);border:2px solid var(--c);border-radius:12px;width:94vw;max-height:88vh}
+label{display:block;margin:14px 0 4px}input[type=text]{width:100%}
+.s{display:flex;gap:6px;align-items:center}.s input{flex:1;padding:0;accent-color:var(--y);height:36px}
+</style></head><body>
+<div class="bar"><select id="team" aria-label="Team"></select><button id="edit">Edit</button></div>
+<div class="bar"><button id="tl">Lineup</button><button id="ts">Sounds</button></div>
+<div class="bar" id="tools"></div>
+<div id="list"></div>
+<div id="now"><div id="title">Tap a batter to play</div><progress id="prog" value="0" max="1"></progress><button id="stop">Stop</button></div>
+<dialog id="dlg"></dialog>
+<script src="app.js"></script></body></html>
