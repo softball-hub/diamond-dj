@@ -71,8 +71,8 @@ function editor(o){
   const p={...o},d=$('#dlg');let rec;
   d.innerHTML=`<label>Name</label><input type="text" id="nm" value="${esc(p.name)}"><label>Number</label><input type="text" id="no" inputmode="numeric" value="${esc(p.num)}">
 <label><input type="checkbox" id="out" ${p.out?'checked':''}> Absent today</label>
-<label>Song MP3 <small id="hs">${p.song?'Saved':'None'}</small></label><input type="file" id="fs" accept="audio/*">
-<label>Announcement <small id="hi">${p.intro?'Saved':'None'}</small></label><input type="file" id="fi" accept="audio/*"><div class="bar"><button id="rec">Record</button></div>
+<label>Song MP3 <small id="hs">${p.song?'Saved':'None'}</small></label><input type="file" id="fs">
+<label>Announcement <small id="hi">${p.intro?'Saved':'None'}</small></label><input type="file" id="fi"><div class="bar"><button id="rec">Record</button></div>
 ${sliders.map(([k,t,a,z,s])=>`<label>${t}: <b id="v${k}">${p[k]}</b></label><div class="s"><button data-k="${k}" data-d="-1">−</button><input type="range" id="${k}" min="${a}" max="${z}" step="${s}" value="${p[k]}"><button data-k="${k}" data-d="1">+</button></div>`).join('')}
 <div class="bar"><button id="test">Test</button><button id="halt">Stop</button><button id="ok" class="y">Save</button><button id="no2">Cancel</button><button id="del">Delete</button></div>`;
   const set=k=>{p[k]=+$('#'+k).value;$('#v'+k).textContent=p[k]};
