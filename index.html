@@ -22,7 +22,7 @@ h2{margin:0;font-size:20px}.card{display:flex;justify-content:space-between;back
 #now{background:#1c2430;border-radius:12px;padding:8px}#title{font-weight:700}.times{display:flex;justify-content:space-between;font-size:12px}
 progress{width:100%;accent-color:#4a8dff}#go,#stop{font-size:24px;padding:12px}#go{background:#1553c0}#stop{background:#d7263d}
 #nav{margin:0 0 4px}
-dialog{background:#0f141c;color:#fff;border:1px solid #4a8dff;border-radius:12px;width:94vw;max-height:86dvh;padding:12px;overscroll-behavior:contain}
+dialog{background:#0f141c;color:#fff;border:1px solid #4a8dff;border-radius:12px;width:94vw;max-height:86vh;max-height:86dvh;padding:12px;overscroll-behavior:contain}
 .top{position:sticky;top:-12px;z-index:3;background:#0f141c;margin:-12px -12px 8px;padding:10px 12px}
 .foot{position:sticky;bottom:-12px;z-index:3;background:#0f141c;margin:10px -12px -12px;padding:10px 12px;flex-wrap:nowrap}.foot button{padding:12px 2px}
 label{display:block;margin:10px 0 4px}.row{display:flex;align-items:center;gap:8px;margin:6px 0;width:100%}.row input{flex:1;min-width:0}
@@ -37,6 +37,10 @@ h1{white-space:nowrap}h1 small{display:inline;margin-left:8px}#gear{font-size:24
 #go,#stop{font-size:34px;padding:0;height:80px}#now .bar{margin:4px 0 0}.times{font-size:14px;gap:8px}#title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .red{background:#d7263d}.col{display:grid;gap:8px}
 .mt{border:1px solid #3a4658;border-radius:10px;padding:8px;margin-top:10px}#mn{font-size:13px;color:#9aa8bd;overflow-wrap:anywhere}#mc{font-size:34px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.go em{width:62px;flex:none;justify-content:center;gap:14px}.go em u{width:24px;height:24px;text-decoration:none}
+dialog:not([open]){display:none}
+dialog.shim{display:block;position:fixed;z-index:10;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);left:0;width:100%;max-height:none;margin:0;overflow-y:auto}
+dialog.shim:not([open]){display:none}
 </style></head><body>
 <div id="pull" hidden></div>
 <header><h1>DIAMOND DJ<small id="ver"></small></h1><button id="plus">+</button><button id="gear" aria-label="Settings">⚙︎</button></header>

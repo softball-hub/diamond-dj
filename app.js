@@ -1,4 +1,4 @@
-const VERSION='1.03';
+const VERSION='1.04';
 const $=s=>document.querySelector(s),uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let db,S,view='home',unlocked=false,out,reg,editing=false,sel=null,cur=null,ac,token=0;
@@ -73,7 +73,7 @@ function render(){
   if(home){$('#list').innerHTML=S.teams.map(x=>`<div class="p" data-id="${x.id}"><button class="go"><span>${esc(x.name)}</span></button><button data-a="menu" aria-label="Team options">⋯</button></div>`).join('');return}
   const s=selected(),hi=cur?.lineup?cur.id:s?.id,L=plist?t.players:active();
   let n=0;
-  $('#list').innerHTML=L.map(p=>`<div class="p ${p.out?'out':''} ${!plist&&p.id===hi?'next':''}" data-id="${p.id}">${plist?'<span class="grip">≡</span>':''}<button class="go"><i>${p.out?'–':++n}</i><b>${esc(p.num)}</b><span>${esc(p.name)}${p.out?' (bench)':''}</span><em>${p.intro?MIC:''}${p.song?NOTE:''}${!p.intro&&!p.song?MUTE:''}</em></button></div>`).join('')}
+  $('#list').innerHTML=L.map(p=>`<div class="p ${p.out?'out':''} ${!plist&&p.id===hi?'next':''}" data-id="${p.id}">${plist?'<span class="grip">≡</span>':''}<button class="go"><i>${p.out?'–':++n}</i><b>${esc(p.num)}</b><span>${esc(p.name)}${p.out?' (bench)':''}</span><em>${p.intro||p.song?`<u>${p.intro?MIC:''}</u><u>${p.song?NOTE:''}</u>`:MUTE}</em></button></div>`).join('')}
 const find=id=>team().players.find(p=>p.id===id);
 const open=id=>{stop(true);S.team=id;view='team';sel=null;cache.clear();save();render();preload()};
 const dl=(html)=>{const d=$('#dl');d.innerHTML=html+'<div class="bar"><button data-x>Close</button></div>';if(!d.open)d.showModal();d.onclick=e=>{if('x' in e.target.dataset)d.close()};return d};
@@ -205,11 +205,12 @@ async function backup(teams){
 function restore(){
   const i=document.createElement('input');i.type='file';
   i.onchange=async()=>{try{const d=JSON.parse(await i.files[0].text());if(!d.S?.teams||!confirm('Restore '+d.S.teams.map(t=>t.name).join(', ')+'? Matching teams on this phone are replaced.'))return;
-    for(const [id,u] of Object.entries(d.files))await req(store('files','readwrite').put(await (await fetch(u)).blob(),id));
+    for(const [id,u] of Object.entries(d.files)){const blob=await (await fetch(u)).blob();await req(store('files','readwrite').put(blob,id))}
     for(const t of d.S.teams){const k=S.teams.findIndex(x=>x.id===t.id);if(k<0)S.teams.push(t);else S.teams[k]=t}
     S.teams=S.teams.filter(t=>t.players.length||t.name!=='My team');S.team=d.S.teams[0].id;S.pin||=d.S.pin;await save();cache.clear();render();alert('Restore complete.')}catch(x){alert('Restore failed: '+x.message)}};
   i.click()}
 $('#tools').onclick=e=>{if(e.target.textContent==='Import Team'&&unlock())restore()};
+for(const d of [$('#dlg'),$('#dl')])if(!d.showModal){d.className='shim';d.showModal=()=>d.setAttribute('open','');d.close=()=>d.removeAttribute('open');Object.defineProperty(d,'open',{get:()=>d.hasAttribute('open')})}
 (async()=>{
   const o=indexedDB.open('diamonddj',1);o.onupgradeneeded=()=>{o.result.createObjectStore('kv');o.result.createObjectStore('files')};db=await req(o);
   S=await req(store('kv').get('state'));
