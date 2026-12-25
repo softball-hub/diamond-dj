@@ -32,13 +32,19 @@ label{display:block;margin:10px 0 4px}.row{display:flex;align-items:center;gap:8
 #bv,#bm{position:absolute;height:48px;min-width:24px;border-radius:6px;touch-action:none;padding:4px 6px;font-size:13px;-webkit-user-select:none}
 #bv{top:4px;background:#e6c229cc;color:#000}#bm{top:32px;background:#3d7fe6bb;padding-top:26px}
 #pull{position:fixed;top:env(safe-area-inset-top);left:0;right:0;z-index:5;background:#4a8dff;text-align:center;padding:8px}
+h1{white-space:nowrap}h1 small{display:inline;margin-left:8px}#gear{font-size:24px;padding:2px 12px}
+.card{width:100%;align-items:center;font-size:20px;text-align:left}#nav{margin:0}.go span{font-size:20px;line-height:1.1}
+#go,#stop{font-size:34px;padding:0;height:80px}#now .bar{margin:4px 0 0}.times{font-size:14px;gap:8px}#title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.red{background:#d7263d}.col{display:grid;gap:8px}
+.mt{border:1px solid #3a4658;border-radius:10px;padding:8px;margin-top:10px}#mn{font-size:13px;color:#9aa8bd;overflow-wrap:anywhere}#mc{font-size:34px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
 </style></head><body>
 <div id="pull" hidden></div>
-<header><h1>DIAMOND DJ<small id="ver"></small></h1><button id="left">Settings</button><button id="plus">+</button></header>
-<div id="head"></div><div class="s" id="volrow">App volume<input type="range" id="vol" min="0" max="1" step="0.05" aria-label="App volume"></div>
-<div class="bar" id="tools"></div><div id="list"></div>
-<div id="now"><div id="title"></div><progress id="prog" value="0" max="1"></progress><div class="times"><span id="t1"></span><span id="t2"></span></div>
-<div class="bar"><button id="go">♫ PLAY</button><button id="stop">■ STOP</button></div></div>
+<header><h1>DIAMOND DJ<small id="ver"></small></h1><button id="plus">+</button><button id="gear" aria-label="Settings">⚙︎</button></header>
+<div id="head"></div>
 <div class="bar" id="nav"><button id="nl">Lineup</button><button id="np">Players</button></div>
+<div class="s" id="volrow">App volume<input type="range" id="vol" min="0" max="1" step="0.05" aria-label="App volume"></div>
+<div class="bar" id="tools"></div><div id="list"></div>
+<div id="now"><div class="times"><span id="title"></span><span><span id="t1"></span> / <span id="t2"></span></span></div><progress id="prog" value="0" max="1"></progress>
+<div class="bar"><button id="go">♫ PLAY</button><button id="stop">■ STOP</button></div></div>
 <dialog id="dlg"></dialog><dialog id="dl"></dialog>
 <script src="app.js"></script></body></html>
